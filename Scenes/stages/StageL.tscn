@@ -1,0 +1,106 @@
+[gd_scene load_steps=10 format=4 uid="uid://dcaulreakpxy2"]
+
+[ext_resource type="Script" uid="uid://b2v0u0efhhuy6" path="res://stage.gd" id="1_r4eb8"]
+[ext_resource type="PackedScene" uid="uid://yrp6v6ik2ncj" path="res://Scenes/elements/Boundaries.tscn" id="2_r4eb8"]
+[ext_resource type="TileSet" uid="uid://bqq6jieo58jnp" path="res://Pictures/bricks.tres" id="3_oapyf"]
+[ext_resource type="Script" uid="uid://c41xgx5chrph0" path="res://Scripts/brick_detector.gd" id="4_dftqp"]
+[ext_resource type="Theme" uid="uid://ctnyqx5i0o524" path="res://theme.tres" id="5_462ni"]
+[ext_resource type="Script" uid="uid://dunqvvi07jvq0" path="res://Scenes/stages/control.gd" id="6_x4le5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwa6r"]
+size = Vector2(638, 650)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h32fr"]
+size = Vector2(49, 182)
+
+[sub_resource type="Theme" id="Theme_528ff"]
+
+[node name="StageL" type="Node2D" node_paths=PackedStringArray("camera_anchor", "ball_position")]
+script = ExtResource("1_r4eb8")
+camera_anchor = NodePath("CameraAnchor")
+ball_position = NodePath("BallStart")
+
+[node name="Boundaries" parent="." instance=ExtResource("2_r4eb8")]
+right_openable = true
+open = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(277, 27)
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAABQABAAQAAAAAAAAABQACAAQAAAAAAAAABQADAAQAAAAAAAAABQAEAAQAAAAAAAAABQAEAAUAAAAAAAAABQAEAAYAAAAAAAAABQAEAAcAAAAAAAAABQAEAAgAAAAAAAAAAQADAAgAAAAAAAAAAQACAAgAAAAAAAAABQABAAgAAAAAAAAABQAAAAgAAAAAAAAAAQAAAAcAAAAAAAAABQAAAAYAAAAAAAAABQAAAAUAAAAAAAAABQABAAUAAAAAAAAABQACAAUAAAAAAAAABQADAAUAAAAAAAAABQADAAYAAAAAAAAABQADAAcAAAAAAAAABQACAAcAAAAAAAAABQABAAcAAAAAAAAABQABAAYAAAAAAAAABQACAAYAAAAAAAAABQAFAAQAAAAAAAAABQAFAAUAAAAAAAAABQAFAAYAAAAAAAAABQAFAAcAAAAAAAAABQAFAAgAAAAAAAAAAgAGAAgAAAAAAAAAAQAHAAgAAAAAAAAAAQAIAAgAAAAAAAAABQAJAAgAAAAAAAAABQAKAAgAAAAAAAAAAQAKAAcAAAAAAAAABQAKAAYAAAAAAAAABQAKAAUAAAAAAAAABQAKAAQAAAAAAAAABQAJAAQAAAAAAAAAAgAIAAQAAAAAAAAABQAHAAQAAAAAAAAABQAGAAQAAAAAAAAABQAGAAUAAAAAAAAABQAHAAUAAAAAAAAABQAIAAUAAAAAAAAABQAJAAUAAAAAAAAABQAJAAYAAAAAAAAABQAJAAcAAAAAAAAABQAIAAcAAAAAAAAABQAHAAcAAAAAAAAABQAHAAYAAAAAAAAABQAGAAYAAAAAAAAABQAGAAcAAAAAAAAABQAIAAYAAAAAAAAABQABAAIAAAAAAAAAAQACAAIAAAAAAAAAAQAEAAIAAAAAAAAAAQAFAAIAAAAAAAAAAQAHAAIAAAAAAAAAAgAIAAIAAAAAAAAAAQAKAAIAAAAAAAAAAQAKAAMAAAAAAAAAAQAJAAMAAAAAAAAAAQAJAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAMAAAAAAAAAAQAIAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAEAAMAAAAAAAAAAQADAAMAAAAAAAAAAQADAAIAAAAAAAAAAQACAAMAAAAAAAAAAQABAAMAAAAAAAAAAgAAAAIAAAAAAAAAAQAAAAMAAAAAAAAAAQAAAAkAAAAAAAAAAQAAAAoAAAAAAAAAAQAAAAsAAAAAAAAAAQAAAAwAAAAAAAAAAQAAAA0AAAAAAAAAAQABAAkAAAAAAAAABQABAAoAAAAAAAAABQABAAsAAAAAAAAABQABAAwAAAAAAAAAAQABAA0AAAAAAAAAAQACAAkAAAAAAAAABQACAAoAAAAAAAAABQACAAsAAAAAAAAAAgACAAwAAAAAAAAAAQACAA0AAAAAAAAAAQADAAkAAAAAAAAAAQADAAoAAAAAAAAAAQADAAsAAAAAAAAAAQADAAwAAAAAAAAAAQADAA0AAAAAAAAAAQAHAAkAAAAAAAAAAQAHAAoAAAAAAAAAAQAHAAsAAAAAAAAAAQAHAAwAAAAAAAAAAQAHAA0AAAAAAAAAAgAIAAkAAAAAAAAABQAIAAoAAAAAAAAABQAIAAsAAAAAAAAABQAIAAwAAAAAAAAAAQAIAA0AAAAAAAAAAQAJAAkAAAAAAAAABQAJAAoAAAAAAAAABQAJAAsAAAAAAAAABQAJAAwAAAAAAAAAAQAJAA0AAAAAAAAAAQAKAAkAAAAAAAAAAQAKAAoAAAAAAAAAAQAKAAsAAAAAAAAAAQAKAAwAAAAAAAAAAQAKAA0AAAAAAAAAAQA=")
+tile_set = ExtResource("3_oapyf")
+
+[node name="BrickDetector" type="Area2D" parent="."]
+position = Vector2(576, 342)
+script = ExtResource("4_dftqp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BrickDetector"]
+shape = SubResource("RectangleShape2D_wwa6r")
+
+[node name="CameraAnchor" type="Marker2D" parent="."]
+position = Vector2(577, 306)
+
+[node name="EnterTrigger" type="Area2D" parent="."]
+position = Vector2(222, 575)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterTrigger"]
+shape = SubResource("RectangleShape2D_h32fr")
+
+[node name="EnterTrigger2" type="Area2D" parent="."]
+position = Vector2(931, 573)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterTrigger2"]
+shape = SubResource("RectangleShape2D_h32fr")
+
+[node name="BallStart" type="Marker2D" parent="."]
+position = Vector2(584, 531)
+
+[node name="Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 653.0
+theme = ExtResource("5_462ni")
+script = ExtResource("6_x4le5")
+stage_num = 3
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.5
+offset_top = -125.5
+offset_right = 270.5
+offset_bottom = 125.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.5411765, 0, 0.28627452)
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.5
+offset_top = -99.5
+offset_right = 250.5
+offset_bottom = 99.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_528ff")
+theme_override_colors/font_color = Color(0.4117647, 0.7294118, 0, 0.64705884)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6392157)
+theme_override_font_sizes/font_size = 125
+text = "CLEAR!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="stage_completed" from="BrickDetector" to="Boundaries" method="_on_brick_detector_stage_completed"]
+[connection signal="stage_completed" from="BrickDetector" to="Control" method="_on_brick_detector_stage_completed"]
+[connection signal="body_entered" from="EnterTrigger" to="." method="_on_enter_trigger_body_entered"]
+[connection signal="body_entered" from="EnterTrigger2" to="." method="_on_enter_trigger_2_body_entered"]

@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://ci6k3dhbjhcvw"]
+
+[ext_resource type="Script" uid="uid://bvgusnkjuf3on" path="res://Scripts/brick.gd" id="1_nlp58"]
+[ext_resource type="PackedScene" uid="uid://bn2s6yca71vvc" path="res://Scenes/particles/Particle.tscn" id="2_sqg4g"]
+[ext_resource type="PackedScene" uid="uid://c2k6c77rqkf6x" path="res://Scenes/powers/Power.tscn" id="3_rg4u0"]
+
+[sub_resource type="Gradient" id="Gradient_w0hh0"]
+offsets = PackedFloat32Array(0, 0.1, 0.8666667, 1)
+colors = PackedColorArray(0, 0, 0.41960785, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0.41960785, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lskvi"]
+gradient = SubResource("Gradient_w0hh0")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qtxu"]
+size = Vector2(51.999992, 19.999998)
+
+[node name="StaticBody2D" type="StaticBody2D" node_paths=PackedStringArray("particle_markers")]
+scale = Vector2(1.0000001, 1.0000001)
+collision_layer = 3
+script = ExtResource("1_nlp58")
+particle = ExtResource("2_sqg4g")
+particle_markers = [NodePath("ParticleMarkers/Marker2D"), NodePath("ParticleMarkers/Marker2D2"), NodePath("ParticleMarkers/Marker2D3")]
+power_drop_chance = 10
+power_scene = ExtResource("3_rg4u0")
+drill_vulnerable = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.8045714, 0.31999937)
+texture = SubResource("GradientTexture2D_lskvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4qtxu")
+
+[node name="ParticleMarkers" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="ParticleMarkers"]
+
+[node name="Marker2D2" type="Marker2D" parent="ParticleMarkers"]
+position = Vector2(-25.999996, 0)
+
+[node name="Marker2D3" type="Marker2D" parent="ParticleMarkers"]
+position = Vector2(25.999996, 0)

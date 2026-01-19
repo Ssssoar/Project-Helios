@@ -1,0 +1,119 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4vxk4i73g5lf"]
+
+[ext_resource type="Script" uid="uid://cbw3mmjpd0tfu" path="res://Scripts/life_counter.gd" id="1_lt8a5"]
+[ext_resource type="PackedScene" uid="uid://db8vb4qrvgf6k" path="res://Scenes/elements/Player.tscn" id="2_ff15r"]
+[ext_resource type="PackedScene" uid="uid://0w7pu27y6f0p" path="res://Scenes/elements/Ball.tscn" id="3_hy373"]
+[ext_resource type="Theme" uid="uid://ctnyqx5i0o524" path="res://theme.tres" id="4_diftw"]
+
+[node name="LifeCounter" type="Control" node_paths=PackedStringArray("label", "timer", "lifeTimer", "game_over_screen", "game_complete_screen")]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lt8a5")
+label = NodePath("CanvasLayer/Label")
+lives = 1
+hurt_color = Color(1, 0, 0, 1)
+normal_color = Color(1, 1, 1, 1)
+life_color = Color(6.8826976e-06, 0.8032624, 0, 1)
+timer = NodePath("CanvasLayer/Timer")
+lifeTimer = NodePath("CanvasLayer/LifeTimer")
+player_scene = ExtResource("2_ff15r")
+ball_scene = ExtResource("3_hy373")
+game_over_screen = NodePath("CanvasLayer/GameOver")
+game_complete_screen = NodePath("CanvasLayer/GameOver2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_top = -1.0
+offset_right = 175.0
+offset_bottom = 48.0
+theme = ExtResource("4_diftw")
+text = "Lives x10"
+
+[node name="Timer" type="Timer" parent="CanvasLayer"]
+wait_time = 0.5
+one_shot = true
+
+[node name="GameOver" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.28235295, 0, 0, 0.827451)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOver"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -24.5
+offset_right = 46.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9261008, 0, 0.027813606, 1)
+theme_override_constants/outline_size = 45
+theme_override_font_sizes/font_size = 126
+text = "GAME OVER
+°ω°"
+horizontal_alignment = 1
+
+[node name="LifeTimer" type="Timer" parent="CanvasLayer"]
+wait_time = 0.5
+one_shot = true
+
+[node name="GameOver2" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOver2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.25882354, 0, 0.827451)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOver2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -24.5
+offset_right = 46.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0.02745098, 1)
+theme_override_constants/outline_size = 45
+theme_override_font_sizes/font_size = 126
+text = "Game Complete
+Congratulations
+°ω°"
+horizontal_alignment = 1

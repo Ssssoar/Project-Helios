@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://bqq6jieo58jnp"]
+
+[ext_resource type="PackedScene" uid="uid://2i5qajx7pb8" path="res://Scenes/bricks/Brick.tscn" id="1_xhla2"]
+[ext_resource type="PackedScene" uid="uid://d3txepbfpmdp2" path="res://Scenes/bricks/RedBrick.tscn" id="2_wiwyd"]
+[ext_resource type="PackedScene" uid="uid://ibvn31rea5eh" path="res://Scenes/bricks/RedPowerBrick.tscn" id="3_mu7nn"]
+[ext_resource type="PackedScene" uid="uid://ci6k3dhbjhcvw" path="res://Scenes/bricks/BlueBrick.tscn" id="4_68x1v"]
+[ext_resource type="PackedScene" uid="uid://bytk5elfja7qy" path="res://Scenes/bricks/BluePowerBrick.tscn" id="5_mjtjb"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_j7erm"]
+scenes/1/scene = ExtResource("1_xhla2")
+scenes/2/scene = ExtResource("2_wiwyd")
+scenes/3/scene = ExtResource("3_mu7nn")
+scenes/4/scene = ExtResource("4_68x1v")
+scenes/5/scene = ExtResource("5_mjtjb")
+
+[resource]
+tile_size = Vector2i(54, 25)
+sources/0 = SubResource("TileSetScenesCollectionSource_j7erm")

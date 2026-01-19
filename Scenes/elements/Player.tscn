@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://db8vb4qrvgf6k"]
+
+[ext_resource type="Script" uid="uid://b3rly5oyt1oen" path="res://Scripts/player.gd" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://dkmoiel0yuprq" path="res://Scenes/particles/PlayerParticle.tscn" id="2_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://d4lck7bpgo3nj" path="res://Scenes/elements/Laser.tscn" id="3_d7nvh"]
+
+[sub_resource type="Gradient" id="Gradient_qbkls"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rpqav"]
+gradient = SubResource("Gradient_qbkls")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqav"]
+size = Vector2(100, 22)
+
+[sub_resource type="Gradient" id="Gradient_b85t1"]
+colors = PackedColorArray(0.5132329, 0.5132329, 0.5132329, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d7nvh"]
+gradient = SubResource("Gradient_b85t1")
+fill_to = Vector2(0, 1)
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("left_marker", "right_marker", "laser_sprite") groups=["Player"]]
+collision_layer = 3
+script = ExtResource("1_rpqav")
+left_marker = NodePath("LMarker")
+right_marker = NodePath("RMarker")
+speed = 350.0
+minimum_angle = Vector2(-1, -0.5)
+particle = ExtResource("2_kyqiw")
+laser_scene = ExtResource("3_d7nvh")
+laser_sprite = NodePath("Laser")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(1.2674992, 0.34375)
+texture = SubResource("GradientTexture2D_rpqav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_rpqav")
+
+[node name="LMarker" type="Marker2D" parent="."]
+position = Vector2(-41, 0)
+
+[node name="RMarker" type="Marker2D" parent="."]
+position = Vector2(41, 0)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="Laser" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -15)
+scale = Vector2(0.0625, 0.25)
+texture = SubResource("GradientTexture2D_d7nvh")
+
+[node name="Laser2" type="Sprite2D" parent="Laser"]
+position = Vector2(0, 20)
+scale = Vector2(3, 0.375)
+texture = SubResource("GradientTexture2D_d7nvh")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

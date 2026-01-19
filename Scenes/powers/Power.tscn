@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2k6c77rqkf6x"]
+
+[ext_resource type="Script" uid="uid://bgt7wabk2ugfd" path="res://Scripts/power.gd" id="1_pwgnh"]
+
+[sub_resource type="Gradient" id="Gradient_k07w3"]
+colors = PackedColorArray(0.28235295, 1, 0, 1, 0.3818546, 0.5634696, 5.7756904e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pwgnh"]
+gradient = SubResource("Gradient_k07w3")
+fill_from = Vector2(1, 0.40654206)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tiyso"]
+size = Vector2(44, 18)
+
+[node name="Power" type="Area2D"]
+script = ExtResource("1_pwgnh")
+fall_speed = 60.0
+power = "ExtraLife"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.625, 0.21875)
+texture = SubResource("GradientTexture2D_pwgnh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tiyso")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

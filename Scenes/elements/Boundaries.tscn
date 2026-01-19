@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://yrp6v6ik2ncj"]
+
+[ext_resource type="Script" uid="uid://b3k4it7t3dfbu" path="res://Scripts/boundaries.gd" id="1_b6sqm"]
+[ext_resource type="Script" uid="uid://cxxbtfodxqc7p" path="res://Scripts/wall.gd" id="1_gugf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvjmr"]
+size = Vector2(262.6378, 697.1429)
+
+[sub_resource type="Gradient" id="Gradient_cvjmr"]
+colors = PackedColorArray(0.54245704, 0.526871, 0.45937598, 1, 0.5411765, 0.5254902, 0.45882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hece6"]
+gradient = SubResource("Gradient_cvjmr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kww8n"]
+size = Vector2(264, 688)
+
+[node name="Boundaries" type="Node2D" node_paths=PackedStringArray("left_wall", "right_wall")]
+script = ExtResource("1_b6sqm")
+left_wall = NodePath("LWall")
+right_wall = NodePath("RWall")
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(594, -40)
+scale = Vector2(2.631, 0.175)
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("RectangleShape2D_cvjmr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ceiling"]
+scale = Vector2(4.1199985, 10.76)
+texture = SubResource("GradientTexture2D_hece6")
+
+[node name="RWall" type="StaticBody2D" parent="." node_paths=PackedStringArray("closed_mark", "open_mark")]
+position = Vector2(1025, 316)
+script = ExtResource("1_gugf0")
+lerp_strength = 0.1
+closed_mark = NodePath("../ClosedMarker")
+open_mark = NodePath("../OpenMarker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RWall"]
+shape = SubResource("RectangleShape2D_kww8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="RWall"]
+scale = Vector2(4.1199985, 10.76)
+texture = SubResource("GradientTexture2D_hece6")
+
+[node name="LWall" type="StaticBody2D" parent="." node_paths=PackedStringArray("closed_mark", "open_mark")]
+position = Vector2(127, 320)
+script = ExtResource("1_gugf0")
+lerp_strength = 0.1
+closed_mark = NodePath("../ClosedMarker")
+open_mark = NodePath("../OpenMarker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LWall"]
+shape = SubResource("RectangleShape2D_kww8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="LWall"]
+scale = Vector2(4.1199985, 10.76)
+texture = SubResource("GradientTexture2D_hece6")
+
+[node name="OpenMarker" type="Marker2D" parent="."]
+position = Vector2(0, 199)
+
+[node name="ClosedMarker" type="Marker2D" parent="."]
+position = Vector2(0, 316)
+
+[node name="LWall2" type="StaticBody2D" parent="." node_paths=PackedStringArray("closed_mark", "open_mark")]
+position = Vector2(127, 320)
+collision_layer = 2
+script = ExtResource("1_gugf0")
+lerp_strength = 0.1
+closed_mark = NodePath("../ClosedMarker")
+open_mark = NodePath("../OpenMarker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LWall2"]
+shape = SubResource("RectangleShape2D_kww8n")
+
+[node name="RWall2" type="StaticBody2D" parent="." node_paths=PackedStringArray("closed_mark", "open_mark")]
+position = Vector2(1025, 316)
+collision_layer = 2
+script = ExtResource("1_gugf0")
+lerp_strength = 0.1
+closed_mark = NodePath("../ClosedMarker")
+open_mark = NodePath("../OpenMarker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RWall2"]
+shape = SubResource("RectangleShape2D_kww8n")

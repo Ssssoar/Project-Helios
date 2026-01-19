@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://d4lck7bpgo3nj"]
+
+[ext_resource type="Script" uid="uid://d4bv6astumjjm" path="res://Scripts/laser.gd" id="1_soxky"]
+
+[sub_resource type="Gradient" id="Gradient_qhyvg"]
+offsets = PackedFloat32Array(0, 0.11333334, 0.8666667, 1)
+colors = PackedColorArray(1, 0.63529414, 0.62352943, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0.63529414, 0.62352943, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soxky"]
+gradient = SubResource("Gradient_qhyvg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cfk2d"]
+size = Vector2(4, 26)
+
+[node name="Laser" type="Area2D"]
+script = ExtResource("1_soxky")
+speed = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.0625, 0.40625)
+texture = SubResource("GradientTexture2D_soxky")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cfk2d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

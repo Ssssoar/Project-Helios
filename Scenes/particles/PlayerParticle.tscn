@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkmoiel0yuprq"]
+
+[sub_resource type="Curve" id="Curve_sbmul"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.46511632, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.444949, 0.0, 0, 0]
+point_count = 3
+
+[node name="Particle" type="CPUParticles2D"]
+modulate = Color(0.6790145, 2.815649e-06, 5.7756904e-07, 1)
+emitting = false
+amount = 20
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.94
+spread = 180.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 72.16
+initial_velocity_max = 216.49
+linear_accel_min = -37.11
+scale_amount_min = 10.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_sbmul")

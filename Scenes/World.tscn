@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://4e4q0u06okif"]
+
+[ext_resource type="PackedScene" uid="uid://db8vb4qrvgf6k" path="res://Scenes/elements/Player.tscn" id="1_j0p05"]
+[ext_resource type="PackedScene" uid="uid://0w7pu27y6f0p" path="res://Scenes/elements/Ball.tscn" id="2_5nsto"]
+[ext_resource type="PackedScene" uid="uid://hab5ore7uiho" path="res://Scenes/stages/Stage.tscn" id="3_5nsto"]
+[ext_resource type="Script" uid="uid://0yf2ch4lm6wr" path="res://camera.gd" id="3_45d1s"]
+[ext_resource type="PackedScene" uid="uid://dcaulreakpxy2" path="res://Scenes/stages/StageL.tscn" id="4_p70al"]
+[ext_resource type="PackedScene" uid="uid://d2irkdjfpux2v" path="res://Scenes/stages/StageR.tscn" id="5_45d1s"]
+
+[node name="World" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_j0p05")]
+position = Vector2(590, 596)
+
+[node name="Ball" parent="." instance=ExtResource("2_5nsto")]
+position = Vector2(591, 515)
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("currently_attached_stage") groups=["Camera"]]
+position = Vector2(566, 318)
+script = ExtResource("3_45d1s")
+currently_attached_stage = NodePath("../Stage")
+lerp_strength = 0.1
+
+[node name="Stage" parent="." instance=ExtResource("3_5nsto")]
+position = Vector2(-11, -5)
+
+[node name="StageL" parent="." instance=ExtResource("4_p70al")]
+position = Vector2(-912, -1)
+
+[node name="StageR" parent="." instance=ExtResource("5_45d1s")]
+position = Vector2(890, -12)
